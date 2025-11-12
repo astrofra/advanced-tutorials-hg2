@@ -35,43 +35,51 @@ float hash12(vec2 p)
 
 float noise(inout vec3 p)
 {
-	float result = 0.0, a = 0.5;
-	for (float i = 0.0; i < 3.0; ++i, a/=2.0)
+	float result = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 3; ++i)
 	{
 		result += (gyroid(p/a)*a);
+		a *= 0.5;
 	}
 	return result;
 }
 
 float noise2(vec3 p)
 {
-	float result = 0.0, a = 0.5;
-	for (float i = 0.0; i < 6.0; ++i, a/=2.0)
+	float result = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 6; ++i)
 	{
 		p.z += result * 0.5;
 		result += abs(gyroid(p/a)*a);
+		a *= 0.5;
 	}
 	return result;
 }
 
 float noise3(vec3 p)
 {
-	float result = 0.0, a = 0.5;
-	for (float i = 0.0; i < 5.0; ++i, a/=2.0)
+	float result = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 5; ++i)
 	{
 		p.y += result * 0.5 + iTime.x * 0.05;
 		result += abs(gyroid(p/a)*a);
+		a *= 0.5;
 	}
 	return result;
 }
 
 float noise4(vec3 p)
 {
-	float result = 0.0, a = 0.5;
-	for (float i = 0.0; i < 3.0; ++i, a/=2.0)
+	float result = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 3; ++i)
 	{
 		p.y += result * 0.5;
 		result += abs(gyroid(p/a)*a);
+		a *= 0.5;
 	}
 	return result;
 }
@@ -139,7 +147,7 @@ vec3 getColor(vec3 pos, vec3 normal, vec3 ray, float shade)
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 {
-	vec3 color = vec3(0.0);
+	vec3 color = vec3(0.0, 0.0, 0.0);
 
 	vec2 p = (2.0*fragCoord-R.xy)/R.y;
 	vec3 pos = vec3(0,0,0);
@@ -150,19 +158,29 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 	{
 		vec2 mouse = iMouse.xy-abs(iMouse.zw)+R.xy/2.0;
 		vec2 angle = vec2((2.0*mouse-R.xy)/R.y);
-		ray.yz *= rot(angle.y);
-		ray.xz *= rot(angle.x);
+		ray.yz = mul(rot(angle.y), ray.yz);
+		ray.xz = mul(rot(angle.x), ray.xz);
 	}
 
 	total = 0.0;
 	float shade = 0.0;
-	for (shade = 1.0; shade > 0.0; shade -= 1.0/200.0)
+	bool marched = false;
+	for (int i = 0; i < 200; ++i)
 	{
+		shade = 1.0 - float(i) / 200.0;
 		float dist = map(pos);
-		if (dist < 0.001*total || total > 20.0) break;
+		if (dist < 0.001*total || total > 20.0)
+		{
+			marched = true;
+			break;
+		}
 		dist *= 0.12 + 0.05*rng.z;
 		pos += ray * dist;
 		total += dist;
+	}
+	if (!marched)
+	{
+		shade = 0.0;
 	}
 
 	if (shade > 0.01)
@@ -174,7 +192,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 		{
 			color = getColor(pos, normal, ray, shade);
 
-			float spec = pow(dot(-ray, normal)*0.5+0.5, 100.0);
+			float spec = pow(max(dot(-ray, normal)*0.5+0.5, 0.0), 100.0);
 			color += 0.2*spec*ss(0.5,0.0,pos.y+1.0);
 		}
 		else
@@ -182,13 +200,23 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 			ray = reflect(ray, normal);
 			pos += ray * 0.05;
 			total = 0.0;
-			for (shade = 1.0; shade > 0.0; shade -= 1.0/80.0)
+			bool reflect_marched = false;
+			for (int i = 0; i < 80; ++i)
 			{
+				shade = 1.0 - float(i) / 80.0;
 				float dist = map(pos);
-				if (dist < 0.05*total || total > 20.0) break;
+				if (dist < 0.05*total || total > 20.0)
+				{
+					reflect_marched = true;
+					break;
+				}
 				dist *= 0.2;
 				pos += ray * dist;
 				total += dist;
+			}
+			if (!reflect_marched)
+			{
+				shade = 0.0;
 			}
 
 			color = getColor(pos, getNormal(pos, 0.001), ray, shade);

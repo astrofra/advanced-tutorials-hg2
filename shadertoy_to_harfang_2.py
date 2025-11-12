@@ -24,7 +24,7 @@ plane_mdl_ui = hg.CreatePlaneModel(vtx_layout, 1, 1, 1, 1)
 texture, texture_info = hg.LoadTextureFromAssets("textures/noise.png", hg.TF_WClamp)
 shader_Dvd = hg.LoadProgramFromAssets('shaders/dvdBounce')
 
-shader_city = hg.LoadProgramFromAssets('shaders/city')
+shader_cavern = hg.LoadProgramFromAssets('shaders/cavern')
 
 shader_text = hg.LoadProgramFromAssets('shaders/texture')
 
@@ -53,7 +53,7 @@ while not hg.ReadKeyboard().Key(hg.K_Escape) and hg.IsWindowOpen(win):
     viewpoint = hg.TranslationMat4(hg.Vec3(0, 0, -1))
     hg.SetViewPerspective(0, 0, 0, res_x, res_y, viewpoint)
 
-    hg.DrawModel(view_id, plane_mdl, shader_city, val_uniforms, [hg.MakeUniformSetTexture("s_tex", texture, 0)],
+    hg.DrawModel(view_id, plane_mdl, shader_cavern, val_uniforms, [hg.MakeUniformSetTexture("s_tex", texture, 0)],
                  hg.TransformationMat4(hg.Vec3(0.5, 0.25, 0), hg.Vec3(-math.pi / 2, 0.0, 0.0)))
 
     hg.DrawModel(view_id, plane_mdl_ui, shader_text, text_val_uniforms, [hg.MakeUniformSetTexture("s_tex", qr_flopine[0], 0)],

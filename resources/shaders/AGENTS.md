@@ -3,8 +3,8 @@
 ## Mission
 
 - change the shader_to_harfang_2.py file, doing the following modifications : 
-  - adapt shader/city.glsl to the harfang/BGFX standard (look at shadertoyCubesAreDancing_fs, _varying and _vs file)
-  - in the python file, replace 'shadertoyCubesAreDancing' by 'city'
+  - adapt shader/cavern.glsl to the harfang/BGFX standard (look at city_fs, city_varying and city_vs file)
+  - in the python file, replace 'city' by 'cavern'
 
 ## Scope
 - ignore the whole folder resources_compiled/

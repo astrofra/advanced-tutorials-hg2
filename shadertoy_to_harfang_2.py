@@ -13,7 +13,7 @@ hg.RenderReset(res_x, res_y, hg.RF_MSAA4X | hg.RF_MaxAnisotropy)
 
 quad_uniform_set_texture_list = hg.UniformSetTextureList()
 
-hg.AddAssetsFolder('resources_compiled_dx')
+hg.AddAssetsFolder('resources_compiled')
 
 vtx_layout = hg.VertexLayoutPosFloatTexCoord0UInt8()
 plane_mdl = hg.CreatePlaneModel(vtx_layout, 1, 9/16, 1, 1)
@@ -53,14 +53,8 @@ while not hg.ReadKeyboard().Key(hg.K_Escape) and hg.IsWindowOpen(win):
     viewpoint = hg.TranslationMat4(hg.Vec3(0, 0, -1))
     hg.SetViewPerspective(0, 0, 0, res_x, res_y, viewpoint)
 
-    hg.DrawModel(view_id, plane_mdl, shader_Dvd, val_uniforms, [hg.MakeUniformSetTexture("s_tex", texture, 0)],
-                 hg.TransformationMat4(hg.Vec3(-0.5, 0.25, 0), hg.Vec3(-math.pi / 2, 0.0, 0.0)))
     hg.DrawModel(view_id, plane_mdl, shader_dacingCubes, val_uniforms, [hg.MakeUniformSetTexture("s_tex", texture, 0)],
                  hg.TransformationMat4(hg.Vec3(0.5, 0.25, 0), hg.Vec3(-math.pi / 2, 0.0, 0.0)))
-
-    hg.DrawModel(view_id, plane_mdl_ui, shader_text, text_val_uniforms, [hg.MakeUniformSetTexture("s_tex", qr_tdhooper[0], 0)],
-                 hg.TransformationMat4(hg.Vec3(-0.15, -0.15, 0), hg.Vec3(-math.pi / 2, 0.0, 0.0), hg.Vec3(0.15, 0.15, 0.15)))
-
 
     hg.DrawModel(view_id, plane_mdl_ui, shader_text, text_val_uniforms, [hg.MakeUniformSetTexture("s_tex", qr_flopine[0], 0)],
                  hg.TransformationMat4(hg.Vec3(0.85, -0.15, 0), hg.Vec3(-math.pi / 2, 0.0, 0.0),  hg.Vec3(0.15, 0.15, 0.15)))
@@ -68,9 +62,6 @@ while not hg.ReadKeyboard().Key(hg.K_Escape) and hg.IsWindowOpen(win):
     view_id += 1
 
     hg.SetView2D(view_id, 0, 0, res_x, res_y, -1, 1, hg.CF_Depth, hg.Color.Black, 1, 0)
-
-    hg.DrawText(view_id, font, 'tdhooper - DVD Bounce', font_program, 'u_tex', 0, hg.Mat4.Identity,
-                hg.Vec3(140, res_y - 280, 0), hg.DTHA_Left, hg.DTVA_Bottom, text_uniform_values, [], text_render_state)
 
     hg.DrawText(view_id, font, 'Flopine - Cubes are dancing', font_program, 'u_tex', 0, hg.Mat4.Identity,
                 hg.Vec3(750, res_y - 280, 0), hg.DTHA_Left, hg.DTVA_Bottom, text_uniform_values, [], text_render_state)

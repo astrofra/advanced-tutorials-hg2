@@ -197,7 +197,7 @@ void main()
 
     float col_composantes = sin(length(uv) * 200.0 + iTime.x * 15.0) * sin(length(uv) * 123.4574 + iTime.x * 5.125478) * (1-length(uv * cos(iTime.x)));
 
-    vec3 ro = vec3(uv*5., -30.);
+    vec3 ro = vec3(uv*5. + vec2(0.0, iTime.x), -30.);
     vec3 rd = vec3(0.,0.,1.);
     vec3 p = ro;
     vec3 col = vec3(col_composantes, col_composantes, col_composantes);
